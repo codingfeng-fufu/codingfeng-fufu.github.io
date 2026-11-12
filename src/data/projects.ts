@@ -71,7 +71,7 @@ export const focusAreas: FocusArea[] = [
 export const evidenceMetrics: EvidenceMetric[] = [
   { value: "WISE 2026", label: "已接收", project: "EvidenceFirst" },
   { value: "CIKM 2026", label: "已接收 · 共同第一作者", project: "Routing by Contract" },
-  { value: "WSDM", label: "已投稿", project: "TripleChecker" },
+  { value: "WSDM 2027", label: "已录用", project: "TripleChecker" },
 ];
 
 export const projects: Project[] = [

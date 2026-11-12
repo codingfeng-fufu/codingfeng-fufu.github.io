@@ -632,7 +632,7 @@
   {
     "subject": "TripleChecker",
     "predicate": "has full title",
-    "object": "TripleChecker: Counterfactual Evidence Response for Construction-Time Knowledge Graph Admission",
+    "object": "TripleChecker: Construction-Time Quality Gating for Document-Derived Knowledge Graphs",
     "source": "https://codingfeng-fufu.github.io/#publications"
   },
   {
@@ -644,13 +644,13 @@
   {
     "subject": "TripleChecker",
     "predicate": "has submission status",
-    "object": "Submitted",
+    "object": "Accepted",
     "source": "https://codingfeng-fufu.github.io/#publications"
   },
   {
     "subject": "TripleChecker",
     "predicate": "has research topic",
-    "object": "Counterfactual Evidence Verification during Knowledge Graph Construction",
+    "object": "Construction-time Knowledge Graph Admission",
     "source": "https://codingfeng-fufu.github.io/#publications"
   },
   {
@@ -736,5 +736,113 @@
     "predicate": "supports",
     "object": "CLI, Web UI and Python API",
     "source": "https://codingfeng-fufu.github.io/?view=studio&project=mini-coding-agent"
+  },
+  {
+    "subject": "TripleChecker",
+    "predicate": "accepted at",
+    "object": "WSDM 2027",
+    "source": "https://codingfeng-fufu.github.io/#publications"
+  },
+  {
+    "subject": "TripleChecker",
+    "predicate": "has author",
+    "object": "Shouzheng Xu",
+    "source": "https://codingfeng-fufu.github.io/papers/triplechecker.pdf"
+  },
+  {
+    "subject": "TripleChecker",
+    "predicate": "has author",
+    "object": "Qicheng Zhao",
+    "source": "https://codingfeng-fufu.github.io/papers/triplechecker.pdf"
+  },
+  {
+    "subject": "TripleChecker",
+    "predicate": "has author",
+    "object": "Haohong He",
+    "source": "https://codingfeng-fufu.github.io/papers/triplechecker.pdf"
+  },
+  {
+    "subject": "TripleChecker",
+    "predicate": "has co-first author",
+    "object": "Zonglin Feng",
+    "source": "https://codingfeng-fufu.github.io/papers/triplechecker.pdf"
+  },
+  {
+    "subject": "TripleChecker",
+    "predicate": "has co-first author",
+    "object": "Shouzheng Xu",
+    "source": "https://codingfeng-fufu.github.io/papers/triplechecker.pdf"
+  },
+  {
+    "subject": "TripleChecker",
+    "predicate": "has corresponding author",
+    "object": "Zonglin Feng",
+    "source": "https://codingfeng-fufu.github.io/papers/triplechecker.pdf"
+  },
+  {
+    "subject": "TripleChecker",
+    "predicate": "has paper PDF",
+    "object": "https://codingfeng-fufu.github.io/papers/triplechecker.pdf",
+    "source": "https://codingfeng-fufu.github.io/papers/triplechecker.pdf"
+  },
+  {
+    "subject": "TripleChecker",
+    "predicate": "has research topic",
+    "object": "Knowledge Graph Construction",
+    "source": "https://codingfeng-fufu.github.io/papers/triplechecker.pdf"
+  },
+  {
+    "subject": "TripleChecker",
+    "predicate": "has research topic",
+    "object": "Evidence-based Triple Verification",
+    "source": "https://codingfeng-fufu.github.io/papers/triplechecker.pdf"
+  },
+  {
+    "subject": "TripleChecker",
+    "predicate": "uses mechanism or technology",
+    "object": "Document-grounded Verification",
+    "source": "https://codingfeng-fufu.github.io/papers/triplechecker.pdf"
+  },
+  {
+    "subject": "TripleChecker",
+    "predicate": "uses mechanism or technology",
+    "object": "Counterfactual Evidence Response",
+    "source": "https://codingfeng-fufu.github.io/papers/triplechecker.pdf"
+  },
+  {
+    "subject": "TripleChecker",
+    "predicate": "uses mechanism or technology",
+    "object": "Sentence Evidence Localization",
+    "source": "https://codingfeng-fufu.github.io/papers/triplechecker.pdf"
+  },
+  {
+    "subject": "TripleChecker",
+    "predicate": "uses mechanism or technology",
+    "object": "Triple-conditioned Evidence Bottleneck",
+    "source": "https://codingfeng-fufu.github.io/papers/triplechecker.pdf"
+  },
+  {
+    "subject": "TripleChecker",
+    "predicate": "supports",
+    "object": "Budgeted Triple Admission",
+    "source": "https://codingfeng-fufu.github.io/papers/triplechecker.pdf"
+  },
+  {
+    "subject": "Counterfactual Evidence Response",
+    "predicate": "uses training-only mechanism",
+    "object": "Fixed-document Proposition Interventions",
+    "source": "https://codingfeng-fufu.github.io/papers/triplechecker.pdf"
+  },
+  {
+    "subject": "Document-grounded Verification",
+    "predicate": "predicts",
+    "object": "Supported / Contradicted / Not Enough Evidence",
+    "source": "https://codingfeng-fufu.github.io/papers/triplechecker.pdf"
+  },
+  {
+    "subject": "Construction-time Knowledge Graph Admission",
+    "predicate": "operates before",
+    "object": "Knowledge Graph Construction",
+    "source": "https://codingfeng-fufu.github.io/papers/triplechecker.pdf"
   }
 ]

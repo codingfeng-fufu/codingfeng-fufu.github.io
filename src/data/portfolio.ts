@@ -18,8 +18,8 @@ export const projectEnglish: Record<string,{role:string;signature:string;method:
 };
 
 export const papers = [
- {venue:"CIKM 2026",status:"Accepted",title:"Routing by Contract: Evidence-Gated Skill Selection for Language Agents",authors:"Shouzheng Xu*, Zonglin Feng*, Yunqi Zhou, Yaqing Li, Jingyi Wu",note:"Co-first author",link:"./papers/routing-by-contract.pdf"},
- {venue:"WISE 2026",status:"Accepted",title:"EvidenceFirst: Evidence-State Monitoring for Auditable GraphRAG Systems",authors:"Zonglin Feng*, Shouzheng Xu*, Qicheng Zhao",note:"",link:"./papers/evidencefirst.pdf"},
- {venue:"WSDM 2027",status:"Submitted",title:"TripleChecker: Counterfactual Evidence Response for Construction-Time Knowledge Graph Admission",authors:"Zonglin Feng, et al.",note:"",link:""},
+ {venue:"CIKM 2026",status:"Accepted",title:"Routing by Contract: Evidence-Gated Skill Selection for Language Agents",authors:"Shouzheng Xu*, Zonglin Feng*, Yunqi Zhou, Yaqing Li, Jingyi Wu",note:"Co-first author",link:"./papers/routing-by-contract.pdf",image:"./assets/papers/routing-architecture.png"},
+ {venue:"WISE 2026",status:"Accepted",title:"EvidenceFirst: Evidence-State Monitoring for Auditable GraphRAG Systems",authors:"Zonglin Feng*, Shouzheng Xu*, Qicheng Zhao",note:"",link:"./papers/evidencefirst.pdf",image:"./assets/papers/evidence-architecture.svg?v=2"},
+ {venue:"WSDM 2027",status:"Accepted",title:"TripleChecker: Construction-Time Quality Gating for Document-Derived Knowledge Graphs",authors:"Zonglin Feng*†, Shouzheng Xu*, Qicheng Zhao, Haohong He",note:"* Equal contribution · † Corresponding author",link:"./papers/triplechecker.pdf",image:"./assets/papers/triplechecker-architecture.png"},
  {venue:"COLING 2027",status:"Submitted",title:"Numerical Fact Graphs for Auditable Financial Question Answering: Evidence-Bounded Calculation and Failure Localization",authors:"Zonglin Feng, et al.",note:"",link:""},
 ];
