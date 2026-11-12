@@ -648,36 +648,6 @@
     "source": "https://codingfeng-fufu.github.io/#publications"
   },
   {
-    "subject": "Numerical Fact Graphs",
-    "predicate": "has full title",
-    "object": "Numerical Fact Graphs for Auditable Financial Question Answering: Evidence-Bounded Calculation and Failure Localization",
-    "source": "https://codingfeng-fufu.github.io/#publications"
-  },
-  {
-    "subject": "Numerical Fact Graphs",
-    "predicate": "submitted to",
-    "object": "COLING 2027",
-    "source": "https://codingfeng-fufu.github.io/#publications"
-  },
-  {
-    "subject": "Numerical Fact Graphs",
-    "predicate": "has submission status",
-    "object": "Submitted",
-    "source": "https://codingfeng-fufu.github.io/#publications"
-  },
-  {
-    "subject": "Numerical Fact Graphs",
-    "predicate": "has research topic",
-    "object": "Numerical Fact Graphs and Evidence-bounded Calculation for Financial QA",
-    "source": "https://codingfeng-fufu.github.io/#publications"
-  },
-  {
-    "subject": "Numerical Fact Graphs",
-    "predicate": "has author",
-    "object": "Zonglin Feng",
-    "source": "https://codingfeng-fufu.github.io/#publications"
-  },
-  {
     "subject": "Zonglin Feng",
     "predicate": "showcases project",
     "object": "Mini Coding Agent",
