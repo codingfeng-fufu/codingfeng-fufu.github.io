@@ -24,7 +24,7 @@ export function knowledgeData(){
  const facts=triples.filter(t=>t.subject===name).map(t=>({predicate:t.predicate,object:t.object,source:t.source}));
  const incoming=triples.filter(t=>t.object===name);
  const note=facts.length?facts.map(f=>`${f.predicate}: ${f.object}`).join('\n'):incoming.map(f=>`${f.subject} — ${f.predicate} — ${name}`).join('\n');
- const label=name.startsWith('https://')?name.includes('github.com')?'Repository · '+name.split('/').pop():'Paper PDF':name;
+ const label=name.startsWith('https://doi.org/')?'DOI · '+name.slice('https://doi.org/'.length):name.startsWith('https://')?name.includes('github.com')?'Repository · '+name.split('/').pop():'Paper PDF':name;
  nodes.push({id:id(name),label,kind,note,depth:kind==='core'?0:projects.has(name)||papers.has(name)?1:2,x,y,z,fx:x,fy:y,fz:z,facts});
  }
  const links:AtlasLink[]=triples.map(t=>({source:id(t.subject),target:id(t.object),relation:t.predicate,sourceUrl:t.source}));
