@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>冯宗林 · AI 应用开发作品集</title>
-  <meta name="description" content="冯宗林的开发作品集。财报问答、区域政策检索与反诈卫士小程序，附可交互案例、开源贡献及论文。">
+  <meta name="description" content="冯宗林的开发作品集。财报问答、区域政策检索与垂直领域知识图谱构建，附可交互案例、开源贡献及论文。">
   <style>
     :root{--paper:#f8f9f5;--ink:#142f2c;--muted:#516865;--green:#096553;--line:#c9d7ce;--soft:#e4eee5}
     *{box-sizing:border-box}
@@ -86,7 +86,7 @@
       <div class="tabs" role="group" aria-label="选择项目">
         <button aria-pressed="true" aria-controls="finance">财报问答 Agent</button>
         <button aria-pressed="false" aria-controls="policy">政策检索 RAG</button>
-        <button aria-pressed="false" aria-controls="campus">反诈卫士</button>
+        <button aria-pressed="false" aria-controls="kg">知图智联</button>
       </div>
       <article id="finance">
         <div class="copy">
@@ -132,26 +132,30 @@
           <div aria-live="polite"><p class="result">乙县 · 冷链仓库补贴</p><p class="note">语义很接近，但地区不符。比较混合精排结果，查看地名和项目类型如何影响排序。</p></div>
         </div>
       </article>
-      <article id="campus" hidden>
+      <article id="kg" hidden>
         <div class="copy">
-          <p class="meta">团队开发 · 微信小程序 / JavaScript / CloudBase</p>
-          <h3>用户连续点两次发送，<br>如何只保留一条评论？</h3>
-          <p>反诈卫士 v3 已在校园场景上线。我在文章、帖子和话题页加入提交状态锁，并在云函数中检查最近 5 秒内同一用户、目标、内容和回复对象的记录。命中时返回已有评论 ID，避免再次写入。</p>
-          <p>我还为问答云函数接入通义千问，传入多轮历史，在模型调用超时后回退到本地关键词回复。内容审核按用户权限和任务类型更新原文状态，记录审核人、时间及原因。</p>
-          <p>团队仓库收录我的 <strong>13 次提交</strong>，涵盖问答、签到日期兼容、评论去重和审核流程等工作。</p>
-          <div class="links"><a href="https://github.com/codingfeng-fufu/anti-fraud/commit/cc4311388acd4dd5e582c8f7e1606e0956cd15cf">去重补丁 ↗</a><a href="https://github.com/codingfeng-fufu/anti-fraud/commit/66c5b443a87d66906e63d39fb49955e2ed04e39a">审核流程 ↗</a></div>
+          <p class="meta">OpenFusionKGQA · 导师团队项目 · 图融合与入库质检</p>
+          <h3>两份文档讲的是同一件事，<br>图里该留几条关系？</h3>
+          <p>垂直领域资料里，同一家公司可能同时使用中英文名，同一种关系也有多种写法。直接把抽取结果写进图库，会把同一个对象分成多个节点，还会重复统计事实。</p>
+          <p>我提出并实现了入库前的 Graph Fusion 模块。按领域别名表统一实体与关系，再用起点、关系、终点合并重复边，保留每一条来源。缺少原文依据、自环或找不到端点的候选会被拦截，并记录原因供复核。</p>
+          <p>实体查询检索邻接关系与原文，跨主题问题利用社区报告，答案可回查证据片段。<strong>图融合相关的 20 项单元测试全部通过。</strong></p>
+          <div class="links"><a href="https://github.com/codingfeng-fufu/OpenFusionKGQA">项目源码 ↗</a><a href="https://github.com/codingfeng-fufu/OpenFusionKGQA/blob/e3a0683624febdda67c852682fe0fff534592b47/graphrag_v2/graph_fusion/fusion.py">融合逻辑 ↗</a><a href="https://github.com/codingfeng-fufu/OpenFusionKGQA/blob/e3a0683624febdda67c852682fe0fff534592b47/graphrag_v2/tests/unit/test_graph_fusion.py">回归用例 ↗</a></div>
         </div>
         <div class="panel">
-          <p class="meta">评论去重规则演示 · 本地模拟</p>
-          <strong>同一用户在同一篇文章下发送相同评论</strong>
-          <div class="switches" role="group" aria-label="第二次请求条件">
-            <button aria-pressed="true" data-mode="repeat">间隔 2 秒</button>
-            <button aria-pressed="false" data-mode="later">间隔 6 秒</button>
-            <button aria-pressed="false" data-mode="other">换回复对象</button>
+          <p class="meta">OpenFusionKGQA · 自建样例运行结果回放</p>
+          <div class="data">
+            <div><span>片段 A</span><b>腾讯 → 推出 → 混元大模型</b></div>
+            <div><span>片段 B</span><b>Tencent → 发布 → 混元</b></div>
           </div>
-          <div aria-live="polite"><p class="result">复用评论 A</p><p class="note">间隔在 5 秒内，目标、正文和回复对象相同。云函数返回已有 ID，标记 duplicate 为 true。</p></div>
+          <div class="switches" role="group" aria-label="图融合规则">
+            <button aria-pressed="true" data-mode="raw">未配置别名</button>
+            <button aria-pressed="false" data-mode="fused">合并同义项</button>
+            <button aria-pressed="false" data-mode="reject">去掉 B 的出处</button>
+          </div>
+          <div aria-live="polite"><p class="result">4 个节点 · 2 条关系</p><p class="note">两条候选都带有证据。只做基础名称清洗时，中英文名称和产品简称仍会被视为不同实体。</p></div>
         </div>
       </article>
+      <p class="note" style="margin-top:24px">其他开发经历　参与已上线的<a href="https://github.com/codingfeng-fufu/anti-fraud">反诈卫士微信小程序</a>，完成多轮问答、评论去重与审核功能，累计 13 次提交。</p>
     </section>
     <section id="oss">
       <div class="list-head"><h2>开源协作</h2><p>截至 2026 年 12 月 21 日，向 7 个上游仓库提交了 <a href="https://github.com/pulls?q=is%3Apr+author%3Acodingfeng-fufu">22 个公开 PR ↗</a></p></div>
@@ -175,9 +179,9 @@
       vector: ["乙县 · 冷链仓库补贴", "语义很接近，但地区不符。比较混合精排结果，查看地名和项目类型如何影响排序。"],
       rank: ["甲县 · 新建冷藏设施奖补", "地名匹配，冷藏设施和冷链仓库含义相近。定位到子片段后，还需要核实适用条件。"],
       parent: ["限新建并验收的项目", "示例原文“甲县冷链建设办法”第三条要求项目已完成验收。仅凭建设计划还无法确定能否申请。"],
-      repeat: ["复用评论 A", "间隔在 5 秒内，目标、正文和回复对象相同。云函数返回已有 ID，标记 duplicate 为 true。"],
-      later: ["新增评论 B", "间隔超过 5 秒，同一条评论不再满足短时重复条件。"],
-      other: ["新增评论 B", "虽然只间隔 2 秒，但评论针对另一位用户，回复对象不同，属于新的互动。"]
+      raw: ["4 个节点 · 2 条关系", "两条候选都带有证据。只做基础名称清洗时，中英文名称和产品简称仍会被视为不同实体。"],
+      fused: ["2 个节点 · 1 条关系", "把 Tencent 映射到腾讯、混元映射到混元大模型，再把“发布”统一为“推出”。合并后的关系同时保留 A、B 两处原文。"],
+      reject: ["保留 A，拒收 B", "移除 B 的原文编号后，该候选得分为 0.737，高于 0.4 的阈值。因缺少证据，仍被标记为 missing_evidence，最终关系只引用 A。"]
     };
     const tabs = document.querySelectorAll(".tabs button");
     function showProject() {
