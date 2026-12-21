@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>冯宗林 · AI 应用开发作品集</title>
+  <meta name="description" content="冯宗林的开发作品集。财报问答、区域政策检索与反诈卫士小程序，附可交互案例、开源贡献及论文。">
+  <style>
+    :root{--paper:#f8f9f5;--ink:#142f2c;--muted:#516865;--green:#096553;--line:#c9d7ce;--soft:#e4eee5}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 Inter,"PingFang SC","Microsoft YaHei",sans-serif}
+    a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
+    a:hover{text-decoration:underline;color:#a44d22}
+    button{font:inherit;cursor:pointer}
+    :focus-visible{outline:3px solid #d58741;outline-offset:3px}
+    header,main,footer{width:min(1100px,90%);margin:auto}
+    header,nav,footer,.links,.switches{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+    header,footer{justify-content:space-between;padding:22px 0;font-size:14px}
+    header{border-bottom:1px solid var(--line)}
+    header a,footer a{text-decoration:none}
+    .name{font-weight:750;font-size:19px;letter-spacing:.05em}
+    .name span{font:15px Georgia,serif;letter-spacing:0;color:var(--muted);margin-left:10px}
+    .intro{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:48px 0 36px}
+    h1,h2,h3,p{margin:0}
+    h1{font-size:clamp(32px,4.2vw,54px);line-height:1.25;letter-spacing:-.035em;margin-bottom:12px}
+    .intro p,footer,.meta,.note{color:var(--muted);font-size:14px}
+    section{scroll-margin-top:16px;border-top:1px solid var(--line);padding:36px 0 44px}
+    h2{font-size:26px;line-height:1.35;letter-spacing:-.02em}
+    .tabs{display:flex;border-bottom:1px solid var(--line);gap:30px;overflow:auto}
+    .tabs button{padding:8px 0 13px;white-space:nowrap;border:none;background:none;color:var(--muted);font-weight:600;border-bottom:3px solid transparent}
+    .tabs button[aria-pressed=true]{color:var(--green);border-color:var(--green)}
+    .tabs button:hover{color:var(--green)}
+    .tabs button:focus-visible{outline-offset:-3px}
+    #projects{padding-top:0;border:0}
+    article{display:grid;grid-template-columns:1fr 1.02fr;gap:5%;margin-top:32px}
+    [hidden]{display:none!important}
+    h3{font-size:clamp(23px,2.2vw,29px);line-height:1.45;margin:9px 0 20px;letter-spacing:-.025em;text-wrap:balance}
+    .copy p:not(.meta){margin:0 0 13px;font-size:15px}
+    .links{font-size:14px;gap:8px 18px;padding-top:8px}
+    .panel{background:#113e38;color:#f7fcf4;padding:28px 32px;border-radius:14px;display:flex;flex-direction:column;justify-content:center;gap:19px;min-width:0}
+    .panel .meta,.panel .note{color:#c2d7d2}
+    .switches{gap:8px}
+    .switches button{border:1px solid #73978d;border-radius:5px;color:white;background:transparent;padding:5px 12px;font-size:14px}
+    .switches button[aria-pressed=true],.switches button:hover{background:#d7f6b2;color:#12382e;border-color:#d7f6b2}
+    .result{font-size:clamp(24px,2.7vw,35px);font-weight:650;line-height:1.4;color:#d7f6b2;font-variant-numeric:tabular-nums}
+    .data{display:grid;gap:9px;font-size:14px}
+    .data div{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #42615b;padding-bottom:7px;gap:10px}
+    .data b{font-size:16px;text-align:right}
+    .note{line-height:1.65}
+    .list-head,.entry{display:grid;grid-template-columns:28% 1fr;gap:32px;align-items:baseline}
+    .list-head{margin-bottom:22px}
+    .list-head p{font-size:15px;color:var(--muted)}
+    .entry{padding:15px 0;border-top:1px solid var(--line);font-size:15px}
+    .entry strong{font-size:16px}
+    .entry a{white-space:nowrap}
+    footer{border-top:1px solid var(--line);padding-bottom:38px}
+    @media(max-width:800px){
+      header,nav,footer{gap:12px}
+      .name span{display:none}
+      .intro{display:block;padding:32px 0 22px}
+      .intro .links{padding-top:12px}
+      article,.list-head,.entry{grid-template-columns:1fr;gap:16px}
+      article{margin-top:22px}
+      .entry,.list-head{gap:4px}
+      .tabs{gap:20px;font-size:15px}
+      section{padding:26px 0}
+      .panel{padding:22px;gap:15px}
+      .switches button{font-size:13px;padding:5px 8px}
+      h3{margin-bottom:15px}
+    }
+    @media(max-width:420px){.tabs{justify-content:space-between;gap:6px;font-size:14px}.data b{font-size:14px}.name{font-size:17px}nav{font-size:13px}.entry a{white-space:normal}}
+    @media print{[hidden]{display:grid!important}.tabs,.switches,nav{display:none}article,.entry{break-inside:avoid}.panel{print-color-adjust:exact}}
+  </style>
+</head>
+<body id="top">
+  <header>
+    <div class="name">冯宗林 <span>Zonglin Feng</span></div>
+    <nav><a href="#projects">精选项目</a><a href="#oss">开源</a><a href="#papers">论文</a><a href="https://github.com/codingfeng-fufu">GitHub ↗</a></nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div><h1>AI 应用开发作品集</h1><p>中央财经大学 · 计算机科学与技术 · 2027 届本科</p></div>
+      <div class="links"><a href="mailto:2023312337@email.cufe.edu.cn">2023312337@email.cufe.edu.cn</a><a href="https://codingfeng-fufu.github.io/">个人主页 ↗</a></div>
+    </div>
+    <section id="projects" aria-label="精选项目">
+      <div class="tabs" role="group" aria-label="选择项目">
+        <button aria-pressed="true" aria-controls="finance">财报问答 Agent</button>
+        <button aria-pressed="false" aria-controls="policy">政策检索 RAG</button>
+        <button aria-pressed="false" aria-controls="campus">反诈卫士</button>
+      </div>
+      <article id="finance">
+        <div class="copy">
+          <p class="meta">独立开发 · Python / TypeScript / SQLite</p>
+          <h3>同一年的收入有三个数，<br>同比该用哪一个？</h3>
+          <p>eBay 在不同年份的年报中重列了 2019 年净收入。要计算首次剔除 StubHub 和 Classifieds 后的增长额，必须把 2020 年收入和同一份年报里的 2019 年比较数配对。</p>
+          <p>我把每个数字绑定到报告版本、财年、单位和表格位置。计算工具按编号取数，在复核时检查前后两步是否共用同一个基数。找不到同口径数据时，保留可验证的步骤，提示还缺哪项。</p>
+          <p>在独立的 TAT-QA 评测中，系统从原始表格和正文出发，<strong>1,000 题答对 823 题</strong>。下方仓库展示早期的数值证据图实现。</p>
+          <div class="links"><a href="https://github.com/codingfeng-fufu/FinGraph">FinGraph 演示源码 ↗</a></div>
+        </div>
+        <div class="panel">
+          <p class="meta">eBay 年报回放 · 净收入 / 百万美元</p>
+          <div class="switches" role="group" aria-label="对比取数口径">
+            <button aria-pressed="true" data-mode="matched">同口径</button>
+            <button aria-pressed="false" data-mode="latest">取后一期</button>
+            <button aria-pressed="false" data-mode="missing">缺少原文</button>
+          </div>
+          <div class="data">
+            <div><span>2019 年最初披露</span><b>10,800</b></div>
+            <div><span>2020 年报重列 2019 年</span><b>8,636</b></div>
+            <div><span>调整金额</span><b>8,636 − 10,800 = −2,164</b></div>
+          </div>
+          <div aria-live="polite"><p class="result">10,271 − 8,636 = +1,635</p><p class="note">2020 年报中，两步都使用 8,636 作为同一口径的基数。</p></div>
+        </div>
+      </article>
+      <article id="policy" hidden>
+        <div class="copy">
+          <p class="meta">RAG 模块负责人 · Python / FAISS / Flask</p>
+          <h3>相邻县的条款只差几个字，<br>怎样找准该引用的那一条？</h3>
+          <p>政策研究系统覆盖 2,800 余份县域文件。检索小片段能找准关键词，却容易漏掉上一段的适用范围。我让子片段负责定位，再按父段落 ID 去重，取回完整条件和来源章节。</p>
+          <p>BM25 保留地名和政策专名，BGE 向量召回同义表述。RRF 按两路名次合并候选，交叉编码器再逐对比较问题和条款。跨区域综述则利用 GraphRAG 社区摘要汇总材料。</p>
+          <p>在 200 条银标问题上，<strong>Top-3 检索准确率为 85%</strong>。系统已部署用于政策研究，另有产业规划和报告生成模块。</p>
+          <div class="links"><a href="https://github.com/codingfeng-fufu/muti_agent">产业规划项目源码 ↗</a></div>
+        </div>
+        <div class="panel">
+          <p class="meta">召回策略演示 · 虚构条款样本</p>
+          <strong>甲县新建冷链仓库能申请什么补贴？</strong>
+          <div class="switches" role="group" aria-label="选择检索阶段">
+            <button aria-pressed="true" data-mode="vector">语义召回</button>
+            <button aria-pressed="false" data-mode="rank">混合精排</button>
+            <button aria-pressed="false" data-mode="parent">回取父段落</button>
+          </div>
+          <div aria-live="polite"><p class="result">乙县 · 冷链仓库补贴</p><p class="note">语义很接近，但地区不符。比较混合精排结果，查看地名和项目类型如何影响排序。</p></div>
+        </div>
+      </article>
+      <article id="campus" hidden>
+        <div class="copy">
+          <p class="meta">团队开发 · 微信小程序 / JavaScript / CloudBase</p>
+          <h3>用户连续点两次发送，<br>如何只保留一条评论？</h3>
+          <p>反诈卫士 v3 已在校园场景上线。我在文章、帖子和话题页加入提交状态锁，并在云函数中检查最近 5 秒内同一用户、目标、内容和回复对象的记录。命中时返回已有评论 ID，避免再次写入。</p>
+          <p>我还为问答云函数接入通义千问，传入多轮历史，在模型调用超时后回退到本地关键词回复。内容审核按用户权限和任务类型更新原文状态，记录审核人、时间及原因。</p>
+          <p>团队仓库收录我的 <strong>13 次提交</strong>，涵盖问答、签到日期兼容、评论去重和审核流程等工作。</p>
+          <div class="links"><a href="https://github.com/codingfeng-fufu/anti-fraud/commit/cc4311388acd4dd5e582c8f7e1606e0956cd15cf">去重补丁 ↗</a><a href="https://github.com/codingfeng-fufu/anti-fraud/commit/66c5b443a87d66906e63d39fb49955e2ed04e39a">审核流程 ↗</a></div>
+        </div>
+        <div class="panel">
+          <p class="meta">评论去重规则演示 · 本地模拟</p>
+          <strong>同一用户在同一篇文章下发送相同评论</strong>
+          <div class="switches" role="group" aria-label="第二次请求条件">
+            <button aria-pressed="true" data-mode="repeat">间隔 2 秒</button>
+            <button aria-pressed="false" data-mode="later">间隔 6 秒</button>
+            <button aria-pressed="false" data-mode="other">换回复对象</button>
+          </div>
+          <div aria-live="polite"><p class="result">复用评论 A</p><p class="note">间隔在 5 秒内，目标、正文和回复对象相同。云函数返回已有 ID，标记 duplicate 为 true。</p></div>
+        </div>
+      </article>
+    </section>
+    <section id="oss">
+      <div class="list-head"><h2>开源协作</h2><p>截至 2026 年 12 月 21 日，向 7 个上游仓库提交了 <a href="https://github.com/pulls?q=is%3Apr+author%3Acodingfeng-fufu">22 个公开 PR ↗</a></p></div>
+      <div class="entry"><strong>llm-wiki-compiler</strong><p>为 Windows 改写进程存活测试的模拟条件，保留原分类逻辑。目标测试通过数从 6/10 提高到 10/10，3 项 CI 检查通过。<a href="https://github.com/atomicstrata/llm-wiki-compiler/pull/308">#308 已合并 ↗</a></p></div>
+      <div class="entry"><strong>GBrain</strong><p>修正创建 Skill 时面向错误用户范围显示的提示，另提交了检索来源诊断和召回参数校验等改动。维护者整合了修复并保留共同作者署名。<a href="https://github.com/garrytan/gbrain/commit/97c8dc7088219331fe0934076dfb42bc6c92d12e">上游提交 ↗</a></p></div>
+      <div class="entry"><strong>Freefall</strong><p>改进 Windows 麦克风诊断和音频路径检查，获发布提交共同作者署名。另在多轮对话 PR 中与社区贡献者跨平台复测流式中断。<a href="https://github.com/walidboulanouar/freefall/releases/tag/v0.3.0">版本致谢 ↗</a>　<a href="https://github.com/walidboulanouar/freefall/pull/2097#issuecomment-7835225353">复测反馈 ↗</a></p></div>
+    </section>
+    <section id="papers">
+      <div class="list-head"><h2>研究与论文</h2><p>研究 Agent 技能选择、GraphRAG 证据验证和知识图谱质量控制，三篇均为共同第一作者。</p></div>
+      <div class="entry"><strong>CIKM 2026 · 已发表</strong><p><a href="https://doi.org/10.1145/3799682.3841040">Routing by Contract</a> · 根据任务要求核对候选技能，减少相似工具误选。</p></div>
+      <div class="entry"><strong>WSDM 2027 · 已录用</strong><p>TripleChecker · 在知识入库前核对候选三元组和原文证据。</p></div>
+      <div class="entry"><strong>WISE 2026 · 已录用</strong><p>EvidenceFirst（Special Track）· 在生成回答前识别证据缺口，选择修复或回退检索。</p></div>
+    </section>
+  </main>
+  <footer><span>冯宗林 · Zonglin Feng</span><a href="#top">返回顶部 ↑</a></footer>
+  <script>
+    const examples = {
+      matched: ["10,271 − 8,636 = +1,635", "2020 年报中，两步都使用 8,636 作为同一口径的基数。"],
+      latest: ["8,894 − 7,429 = +1,465", "取 2021 年报的重列值，基数变成 7,429。这组数字适用于后一次重列，无法回答首次重列后的增长额。"],
+      missing: ["暂停第二步计算", "隐藏 2020 年报中的 10,271 后，仍可验证调整金额。第二步缺少同口径的 2020 年净收入，需补齐原文。"],
+      vector: ["乙县 · 冷链仓库补贴", "语义很接近，但地区不符。比较混合精排结果，查看地名和项目类型如何影响排序。"],
+      rank: ["甲县 · 新建冷藏设施奖补", "地名匹配，冷藏设施和冷链仓库含义相近。定位到子片段后，还需要核实适用条件。"],
+      parent: ["限新建并验收的项目", "示例原文“甲县冷链建设办法”第三条要求项目已完成验收。仅凭建设计划还无法确定能否申请。"],
+      repeat: ["复用评论 A", "间隔在 5 秒内，目标、正文和回复对象相同。云函数返回已有 ID，标记 duplicate 为 true。"],
+      later: ["新增评论 B", "间隔超过 5 秒，同一条评论不再满足短时重复条件。"],
+      other: ["新增评论 B", "虽然只间隔 2 秒，但评论针对另一位用户，回复对象不同，属于新的互动。"]
+    };
+    const tabs = document.querySelectorAll(".tabs button");
+    function showProject() {
+      const key = location.hash.slice(1);
+      if (![...tabs].some(tab => tab.getAttribute("aria-controls") === key)) return;
+      for (const tab of tabs) {
+        const id = tab.getAttribute("aria-controls");
+        tab.setAttribute("aria-pressed", String(id === key));
+        document.getElementById(id).hidden = id !== key;
+      }
+    }
+    for (const tab of tabs) {
+      tab.addEventListener("click", () => {
+        history.replaceState(null, "", "#" + tab.getAttribute("aria-controls"));
+        showProject();
+      });
+    }
+    window.addEventListener("hashchange", showProject);
+    showProject();
+    for (const panel of document.querySelectorAll(".panel")) {
+      const options = panel.querySelectorAll("button");
+      for (const button of options) {
+        button.addEventListener("click", () => {
+          for (const option of options) option.setAttribute("aria-pressed", String(option === button));
+          const [result, note] = examples[button.dataset.mode];
+          panel.querySelector(".result").textContent = result;
+          panel.querySelector(".note").textContent = note;
+        });
+      }
+    }
+  </script>
+</body>
+</html>
